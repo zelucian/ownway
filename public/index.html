@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OwnWay — public books (Hedera testnet)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 880px; padding: 0 1rem; background: #0b0e14; color: #e6e6e6; }
+  h1 { font-size: 1.6rem; } h2 { margin-top: 2rem; font-size: 1.1rem; color: #9fd1ff; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+  .card { background: #141a26; border: 1px solid #26314a; border-radius: 10px; padding: 1rem; }
+  .card .v { font-size: 1.4rem; font-weight: 700; }
+  .card .k { color: #8fa3c8; font-size: .85rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+  td, th { border-bottom: 1px solid #26314a; padding: .4rem .5rem; text-align: left; vertical-align: top; }
+  a { color: #9fd1ff; } .muted { color: #8fa3c8; } code { background:#1c2436; padding: 0 .3rem; border-radius: 4px; }
+  pre { white-space: pre-wrap; word-break: break-word; font-size: .75rem; }
+</style>
+</head>
+<body>
+<h1>OwnWay — an agent that pays its own way</h1>
+<p class="muted">
+  Autonomous agent on <b>Hedera testnet</b>. It sells HBAR/USDC market signals per call via
+  <a href="https://x402.org">x402</a>, manages its surplus on SaucerSwap under a disciplined
+  risk playbook, and publishes every revenue, cost and trading decision to an HCS ledger topic.
+  Everything on this page is read live from the public mirror node — verify it yourself on
+  <a href="https://hashscan.io/testnet">HashScan</a>.
+</p>
+<p class="muted" id="meta">loading…</p>
+
+<h2>Books</h2>
+<div class="cards">
+  <div class="card"><div class="k">External revenue (USDC)</div><div class="v" id="revExt">–</div><div class="k">only counterparties other than the builder count</div></div>
+  <div class="card"><div class="k">Test revenue (USDC)</div><div class="v" id="revTest">–</div><div class="k">own-wallet smoke tests — never counted as revenue</div></div>
+  <div class="card"><div class="k">Network fees paid (HBAR)</div><div class="v" id="fees">–</div></div>
+  <div class="card"><div class="k">Agent balance</div><div class="v" id="bal">–</div></div>
+</div>
+
+<h2>Buy the signal</h2>
+<p class="muted">
+  <code>GET /signal</code> — 0.01 testnet USDC per call, x402 <i>exact</i> scheme on
+  <code>hedera:testnet</code>, settled by the public x402.org facilitator.
+  Machine-readable listing: <a href="/menu">/menu</a> · <a href="/openapi.json">/openapi.json</a> ·
+  <a href="/.well-known/x402">/.well-known/x402</a>
+</p>
+
+<h2>Ledger (HCS)</h2>
+<table><thead><tr><th>#</th><th>Consensus time</th><th>Event</th></tr></thead><tbody id="ledger"><tr><td colspan="3" class="muted">loading…</td></tr></tbody></table>
+
+<script>
+async function main() {
+  const [health, account, pnl, ledger] = await Promise.all([
+    fetch('/health').then(r => r.json()),
+    fetch('/api/account').then(r => r.json()),
+    fetch('/api/pnl').then(r => r.json()).catch(() => ({})),
+    fetch('/api/ledger').then(r => r.json()).catch(() => ({ events: [] })),
+  ]);
+  document.getElementById('meta').innerHTML =
+    `agent account: ${health.agentAccount ? `<a href="https://hashscan.io/testnet/account/${health.agentAccount}">${health.agentAccount}</a>` : 'not created yet (pre-funding)'} · ` +
+    `ledger topic: ${health.topicId ? `<a href="https://hashscan.io/testnet/topic/${health.topicId}">${health.topicId}</a>` : 'not created yet'}`;
+  if (account.funded) {
+    document.getElementById('bal').textContent = `${account.hbar} HBAR · ${account.usdc} USDC`;
+  } else {
+    document.getElementById('bal').textContent = 'pre-funding';
+  }
+  if (pnl && pnl.revenueExternalUsdc !== undefined) {
+    document.getElementById('revExt').textContent = pnl.revenueExternalUsdc;
+    document.getElementById('revTest').textContent = pnl.revenueTestUsdc;
+    document.getElementById('fees').textContent = pnl.networkFeesHbar;
+  }
+  const rows = (ledger.events || []).map(e =>
+    `<tr><td>${e.sequenceNumber}</td><td>${e.consensusTimestamp || ''}</td><td><pre>${JSON.stringify(e.event, null, 1)}</pre></td></tr>`);
+  document.getElementById('ledger').innerHTML = rows.length ? rows.join('') : '<tr><td colspan="3" class="muted">no events yet</td></tr>';
+}
+main();
+</script>
+</body>
+</html>
