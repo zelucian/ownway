@@ -1,0 +1,1 @@
+OwnWay: testnet money, real accounting. The service is live at ownway-zelpe.vercel.app, and the books are public. An agent that pays its own way — and can prove it.

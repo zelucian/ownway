@@ -1,0 +1,1 @@
+This is OwnWay — an autonomous agent on Hedera that pays its own way. It sells market data by the call, manages its own treasury under a written risk playbook, and keeps its books on chain. Its account is 0.0.11747804 on Hedera testnet, funded with ten test HBAR from the public faucet. Everything you will see is live.

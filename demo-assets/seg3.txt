@@ -1,0 +1,1 @@
+Surplus is managed by a treasury playbook, not by vibes. Cost reserve first. A six-hour EMA regime gate. At most half the surplus may be allocated. Exit on a drawdown over ten percent. Here is a real dry-run decision from today: the regime reads range, so the playbook says hold — no setup, no trade. Eight of the ten HBAR sit above the reserve, untouched.

@@ -1,0 +1,1 @@
+Every decision is written to an HCS topic before execution, and the outcome after it — so profit and loss can be attributed to each decision. And here is the honest part: the ledger topic is not created yet, and external revenue is still zero. No paying counterparty has called yet. Our own test purchases are classified separately, and never counted as revenue.

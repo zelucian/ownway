@@ -12,7 +12,7 @@ Status at preparation: service LIVE and verified; demo video NOT recorded; ETHGl
 1. **No external revenue yet.** Zero paying counterparties; no outreach to other teams was sent. The Most Profitable Agent track's core MUST ("revenue from counterparties other than the builder") is therefore NOT met. Lead with the **Smartest DeFi Agent** track; list Profitable as secondary with the mechanism proven but revenue at zero.
 2. **No HCS ledger topic yet** (`topicId: null`, "no events yet"). On-chain execution (topic creation, swaps, smoke-buy) is blocked from this VM by the Hedera gRPC wall — all code is ready (`scripts/setup.mjs`, `src/treasury.mjs`), execution needs a machine with Hedera gRPC access.
 3. **No treasury execution yet.** The playbook, regime gate and decision-before-execution design are implemented and dry-run clean; no live decision cycle has run.
-4. **GitHub repo status UNVERIFIED.** Local dir `~/workspace/hedera-agentic-markets/ownway/` has no git remote; sandbox egress blocked `git ls-remote` checks, so whether `zelucian/ownway` (or similar) exists publicly could NOT be confirmed here. The submission form needs a public repo URL — verify/create the repo before submitting. README is complete (setup, architecture, economic model, decision playbook).
+4. **GitHub repo: RESOLVED 6 Dec 2026.** Created https://github.com/zelucian/ownway (public) and pushed; demo video committed as demo.mp4.
 
 ## Submission draft (paste into the ETHGlobal form)
 
@@ -20,8 +20,8 @@ Status at preparation: service LIVE and verified; demo video NOT recorded; ETHGl
 **Tagline:** An autonomous agent on Hedera that sells market data per call via x402, rotates surplus on SaucerSwap under a disciplined risk playbook, and proves on HCS that its revenue covers its costs.
 **Tracks:** Smartest DeFi Agent (primary) · Most Profitable Agent (secondary) · Built on Hedera
 **Live demo:** https://ownway-zelpe.vercel.app
-**Repo:** [PUBLIC GITHUB URL — verify first, see gap 4]
-**Demo video:** [LINK — record per script below, ≤5 min]
+**Repo:** https://github.com/zelucian/ownway
+**Demo video:** https://github.com/zelucian/ownway/blob/main/demo.mp4 (1:58, recorded 6 Dec 2026)
 
 **Description (suggested):**
 OwnWay is an autonomous agent on Hedera testnet built as a small business, not a demo script. It runs a signal service selling HBAR/USDC market snapshots (SaucerSwap spot price, 6h regime, pool stats) at 0.01 testnet USDC per call, gated by x402 exact-scheme payments on hedera:testnet via the public x402.org facilitator. Its treasury manager applies a written risk playbook — cost reserve first, 6h EMA regime gate, max 50% surplus allocation, exit on >10% drawdown — and writes every decision to an HCS topic BEFORE execution, with the outcome after receipt, so PnL is attributable per decision. Balances and revenue are verified against the Mirror Node on a public dashboard; the builder's own smoke-test purchases are classified separately and never counted as revenue.

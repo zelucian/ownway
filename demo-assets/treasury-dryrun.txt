@@ -1,0 +1,25 @@
+{
+  "kind": "decision",
+  "action": "hold",
+  "reason": "regime range — no playbook setup",
+  "regime": {
+    "regime": "range",
+    "lastClose": 0.04899762349017629,
+    "ema20": 0.04872369040510289,
+    "ema50": 0.05013198741179517,
+    "swingHigh": 0.05335040636276421,
+    "swingLow": 0.042438917712724795,
+    "higherHighLow": true,
+    "candles": 57
+  },
+  "balances": {
+    "hbarTinybar": 1000000000,
+    "usdcAtomic": 0,
+    "surplusHbar": 800000000,
+    "surplusUsdc": 0
+  },
+  "hbarPriceUsd": 0.04884194,
+  "execute": false
+}
+WARNING: no HCS topic yet — decision NOT ledgered (run npm run setup).
+dry run (no --execute): no swap submitted.

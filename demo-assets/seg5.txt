@@ -1,0 +1,1 @@
+The code is all here: the x402 signal service, the market data module, the treasury manager, the setup and smoke-buy scripts. On-chain execution from our sandbox is blocked — its network cannot reach Hedera's gRPC endpoints — so topic creation and the first treasury cycle are implemented and dry-run clean, waiting for a machine with normal network access.

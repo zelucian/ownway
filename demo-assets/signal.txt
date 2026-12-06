@@ -1,0 +1,22 @@
+HTTP/1.1 200 Connection Established
+
+HTTP/1.1 402 Payment Required
+Access-Control-Allow-Headers: Content-Type, Authorization, PAYMENT-SIGNATURE, X-PAYMENT, PAYMENT-REQUIRED
+Access-Control-Allow-Methods: GET, POST, OPTIONS
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE
+Age: 0
+Cache-Control: no-store
+X-Vercel-Id: iad1::iad1::qq7tn-1796554609329-77106bb72b35
+Content-Type: application/json; charset=utf-8
+Date: Sun, 06 Dec 2026 10:56:49 GMT
+Etag: W/"1c-sxEPA9hE4Il0NwxsRbJGqT1LFbQ"
+Payment-Required: eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cDovL293bndheS16ZWxwZS52ZXJjZWwuYXBwL3NpZ25hbCIsImRlc2NyaXB0aW9uIjoiSEJBUi9VU0RDIG1hcmtldCBzbmFwc2hvdCBmb3IgYWdlbnQgY29uc3VtcHRpb246IHNwb3QgcHJpY2UgKFNhdWNlclN3YXAgdGVzdG5ldCksIDZoIHJlZ2ltZSBjbGFzc2lmaWNhdGlvbiwgYW5kIEhCQVIvVVNEQyBwb29sIHN0YXRzLiBPbmUgeDQwMiAnZXhhY3QnIHBheW1lbnQgb2YgMC4wMSB0ZXN0bmV0IFVTREMgb24gSGVkZXJhIHBlciBjYWxsLiIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb24vanNvbiJ9LCJhY2NlcHRzIjpbeyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJoZWRlcmE6dGVzdG5ldCIsImFtb3VudCI6IjEwMDAwIiwiYXNzZXQiOiIwLjAuNDI5Mjc0IiwicGF5VG8iOiIwLjAuMTE3NDc4MDQiLCJtYXhUaW1lb3V0U2Vjb25kcyI6MzAwLCJleHRyYSI6eyJmZWVQYXllciI6IjAuMC45MTg1ODAyIn19XX0=
+Server: Vercel
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+X-Powered-By: Express
+X-Robots-Tag: noindex
+X-Vercel-Cache: MISS
+Content-Length: 28
+
+{"error":"Payment required"}
