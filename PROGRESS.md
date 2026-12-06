@@ -105,3 +105,9 @@ Then: `npm run setup` → `npm start` → `npm run smoke-buy` →
   rejected it twice; agent→customer transfer impossible from here),
   smoke-buy, first treasury cycle. All code is ready; needs a machine
   with Hedera gRPC access.
+
+## 6 Dec 2026 evening — submission package completed
+- GitHub repo created (user verified sign-in by email code): https://github.com/zelucian/ownway — public, code pushed (main, commits 217450b + 3b04544).
+- Demo video recorded (narration + live data slides): 1:58, committed as demo.mp4; also in demo-assets/ownway-demo.mp4.
+- SUBMISSION-PACKAGE.md updated with repo + video links — paste-ready for the ETHGlobal form.
+- REMAINING: ETHGlobal form submission itself (platform Cloudflare-blocked in cloud browser; user submits / takes over). Deadline 7 Dec 2026 00:00 WIB.
